@@ -35,7 +35,7 @@ window.SITE = {
   /* ---------- Numbers strip (works best with 6 items) ---------- */
   highlights: [
     { value: "11", unit: "yrs", label: "in distributed systems" },
-    { value: "15+", label: "greenfield Kafka microservices delivered" },
+    { value: "100+", label: "greenfield Kafka microservices delivered" },
     { value: "1,000", label: "concurrent requests (approx.) at sub-2 s p90 latency" },
     { value: "8M", label: "record updates processed a month" },
     { value: "30%", label: "fewer delivery errors after Scrum to Kanban" },
