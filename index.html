@@ -1,583 +1,65 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dhruv Gupta</title>
-<meta property="og:title" content="Dhruv Gupta">
-<meta property="og:description" content="Event-driven systems on Apache Kafka and Kafka Streams. Team Leader at Michelin, Pune.">
-<meta property="og:type" content="website">
-<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}</style>
-<meta name="description" content="Dhruv Gupta builds event-driven systems on Apache Kafka and Kafka Streams. Team Leader at Michelin, Pune.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-/* Layout: one left-aligned column, max 1120px. The hero pairs the thesis with a live Kafka Streams topology; work, career and skills follow as ruled sections. */
-:root {
-  --bg: #f3f4f1;
-  --surface: #fbfbf9;
-  --ink: #15191c;
-  --muted: #5b6369;
-  --line: #d5d9d6;
-  --accent: #2647c9;
-  --accent-tint: #e3e8fa;
-  --amber: #a8620e;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #101317;
-    --surface: #161a1f;
-    --ink: #e7e9ec;
-    --muted: #9aa3ab;
-    --line: #2a3038;
-    --accent: #8fa3ff;
-    --accent-tint: #1c2440;
-    --amber: #e9a552;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #101317;
-  --surface: #161a1f;
-  --ink: #e7e9ec;
-  --muted: #9aa3ab;
-  --line: #2a3038;
-  --accent: #8fa3ff;
-  --accent-tint: #1c2440;
-  --amber: #e9a552;
-  color-scheme: dark;
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dhruv Gupta</title>
+  <meta name="description" content="Dhruv Gupta builds event-driven systems on Apache Kafka and Kafka Streams. Team Leader at Michelin, Pune.">
 
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0;
-  -webkit-font-smoothing: antialiased;
-}
-.page { max-width: 1120px; margin-inline: auto; padding-inline: clamp(0px, 3vw, 32px); }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  <!-- Link previews (LinkedIn, Slack, X) -->
+  <meta property="og:title" content="Dhruv Gupta">
+  <meta property="og:description" content="Event-driven systems on Apache Kafka and Kafka Streams. Team Leader at Michelin, Pune.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dguptalearning.github.io/">
+  <meta property="og:image" content="https://dguptalearning.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://dguptalearning.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-/* Top bar */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-block: 20px; border-bottom: 1px solid var(--line); }
-.brand { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; text-decoration: none; }
-.top nav { display: flex; gap: 20px; flex-wrap: wrap; }
-.top nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--ink); }
-
-/* Hero */
-.hero { display: grid; gap: 48px; padding-block: 56px 48px; align-items: center; }
-@media (min-width: 900px) {
-  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; padding-block: 84px 68px; }
-}
-.hero-text { min-width: 0; }
-.eyebrow { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
-h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(3rem, 8.5vw, 6.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  margin: 16px 0 24px;
-  font-variation-settings: "opsz" 96;
-  text-wrap: balance;
-}
-.thesis {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-  max-width: 30ch;
-  margin: 0 0 20px;
-  text-wrap: balance;
-}
-.thesis strong { font-weight: 600; color: var(--accent); }
-.intro { color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 15px; font-weight: 500;
-  padding: 10px 16px; border-radius: 6px; text-decoration: none;
-  border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
-}
-.btn:hover { background: var(--accent); border-color: var(--accent); }
-.email { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); max-width: 100%; }
-.email span { font-family: var(--font-mono); font-size: 13.5px; padding: 10px 12px; user-select: all; min-width: 0; overflow-wrap: anywhere; }
-.email button { font: 500 13px var(--font-body); border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--accent); padding: 10px 14px; cursor: pointer; border-radius: 0 6px 6px 0; }
-.email button:hover { background: var(--accent-tint); }
-
-/* Topology figure */
-.topo { margin: 0; min-width: 0; }
-.topo svg { display: block; width: 100%; height: auto; max-width: 460px; }
-.topo figcaption { font-size: 13.5px; color: var(--muted); margin-top: 16px; max-width: 48ch; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; }
-.key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
-.key.ev { background: var(--accent); }
-.key.du { background: var(--amber); }
-.topo .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.25; }
-.topo .topic .box { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 1; }
-.topo .cell { fill: var(--surface); stroke: var(--accent); stroke-width: 1; }
-.topo .cell.head { fill: var(--accent); }
-.topo .cyl { fill: none; stroke: var(--muted); stroke-width: 1.2; }
-.topo .lbl { font-family: var(--font-mono); font-size: 14px; font-weight: 500; fill: var(--ink); }
-.topo .sub { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
-.topo .edge { fill: none; stroke: var(--muted); stroke-width: 1.25; }
-.topo .edge.lookup { stroke-dasharray: 4 4; }
-.topo .ahd { fill: var(--muted); }
-.topo .dot { fill: var(--accent); }
-.topo .dup { fill: var(--amber); }
-.topo .refd { fill: var(--muted); }
-
-/* Numbers */
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
-@media (min-width: 640px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.stat { padding-block: 22px 24px; padding-right: 16px; min-width: 0; }
-.stat b {
-  display: block; font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -0.03em; line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.stat b small { font-family: var(--font-mono); font-size: 0.4em; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 4px; }
-.stat span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
-
-/* Sections */
-section { padding-block: 72px; border-bottom: 1px solid var(--line); }
-.sec-head { display: grid; gap: 12px; margin-bottom: 40px; }
-@media (min-width: 900px) { .sec-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 56px; } }
-h2 {
-  font-family: var(--font-display); font-weight: 650;
-  font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.03em; line-height: 1.05;
-  margin: 0; text-wrap: balance;
-}
-.sec-head p { margin: 0; color: var(--muted); max-width: 52ch; }
-
-/* Work */
-.work { display: grid; gap: 0 56px; }
-@media (min-width: 900px) { .work { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.case { border-top: 1px solid var(--line); padding-block: 28px 36px; min-width: 0; }
-.kind { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
-.case h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; margin: 0 0 18px; text-wrap: balance; }
-.case dl { margin: 0; display: grid; gap: 14px; }
-.case dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.case dd { margin: 2px 0 0; max-width: 60ch; }
-.tags { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.tags li { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
-
-/* Experience */
-.log { list-style: none; margin: 0; padding: 0; }
-.rec { display: grid; gap: 4px 32px; padding-block: 24px; border-top: 1px solid var(--line); }
-@media (min-width: 760px) { .rec { grid-template-columns: 200px minmax(0, 1fr); } }
-.when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 4px; }
-.rec.now .when { color: var(--accent); }
-.rec.now .when::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; }
-.rec-body { min-width: 0; }
-.rec h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; margin: 0; line-height: 1.3; }
-.org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
-.rec p.desc { margin: 0; max-width: 65ch; }
-
-/* Building now */
-.build { display: grid; gap: 24px; }
-@media (min-width: 760px) { .build { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.build article { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; min-width: 0; }
-.status { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); margin: 0 0 10px; }
-.build h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; line-height: 1.25; }
-.build p { margin: 0; }
-
-/* Skills */
-.skills { display: grid; gap: 28px 40px; }
-@media (min-width: 640px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.skills div { min-width: 0; border-top: 1px solid var(--line); padding-top: 16px; }
-.skills h3, .honors h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; font-weight: 500; }
-.skills p { margin: 0; }
-
-/* Recognition */
-.honors { display: grid; gap: 40px 56px; }
-@media (min-width: 900px) { .honors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.honors > div { min-width: 0; }
-.rows { list-style: none; margin: 0; padding: 0; }
-.rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
-.rows li > span:first-child { min-width: 0; }
-.rows .by { display: block; color: var(--muted); font-size: 14px; }
-.rows .d { font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-/* Contact */
-.contact { padding-block: 80px 64px; border-bottom: 0; }
-.contact h2 { font-size: clamp(2.25rem, 6vw, 4rem); max-width: 16ch; }
-.contact p { color: var(--muted); max-width: 52ch; margin: 16px 0 28px; }
-footer { padding-block: 24px 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: var(--font-mono); }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .topo .dot, .topo .dup, .topo .refd { display: none; }
-}
-</style>
+  <!-- Fonts: Apple devices use San Francisco; everyone else gets Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <a class="brand" href="#top">dhruv gupta</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="#top">Dhruv Gupta</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#notes">Notes</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-  <main id="top">
-    <div class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">Apache Kafka · Kafka Streams · Java · Pune, India</p>
-        <h1>Dhruv Gupta</h1>
-        <p class="thesis">I build event-driven systems on Apache Kafka that keep data moving, and <strong>keep it correct when something fails.</strong></p>
-        <p class="intro">Team Leader at Michelin. Eleven years in distributed systems, the last three leading Kafka delivery across finance, supply chain and customs, and mentoring a team of ten engineers.</p>
-        <div class="actions">
-          <a class="btn" href="https://www.linkedin.com/in/dhruvgupta1990" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <span class="email"><span>dguptalearning@gmail.com</span><button type="button" id="copy-email-hero" data-copy="dguptalearning@gmail.com">Copy</button></span>
-        </div>
-      </div>
+    <!-- Every section below is filled from assets/js/content.js -->
+    <main id="top">
+      <div class="hero" data-section="hero"></div>
+      <div data-section="highlights"></div>
+      <section id="work" data-section="work" aria-labelledby="work-title"></section>
+      <section id="experience" data-section="experience" aria-labelledby="experience-title"></section>
+      <section id="building" data-section="building" aria-labelledby="building-title"></section>
+      <section id="notes" data-section="notes" aria-labelledby="notes-title"></section>
+      <section id="skills" data-section="skills" aria-labelledby="skills-title"></section>
+      <section id="recognition" data-section="recognition" aria-labelledby="recognition-title"></section>
+      <section id="contact" class="contact" data-section="contact" aria-labelledby="contact-title"></section>
+    </main>
 
-      <figure class="topo">
-        <svg viewBox="0 0 440 418" role="img" aria-labelledby="topo-title topo-desc">
-          <title id="topo-title">Enrichment and deduplication topology</title>
-          <desc id="topo-desc">An events topic is re-keyed and repartitioned, deduplicated over a two-hour window, enriched with a lookup into a GlobalKTable built from a reference topic, and written to an enriched output topic.</desc>
-          <defs>
-            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path class="ahd" d="M0 0 L10 5 L0 10 z"/>
-            </marker>
-          </defs>
+    <footer class="site-footer" data-section="footer"></footer>
 
-          <!-- edges -->
-          <path class="edge" d="M105 58 L105 95" marker-end="url(#ah)"/>
-          <path class="edge" d="M105 146 L105 183" marker-end="url(#ah)"/>
-          <path class="edge" d="M105 234 L105 271" marker-end="url(#ah)"/>
-          <path class="edge" d="M105 322 L105 359" marker-end="url(#ah)"/>
-          <path class="edge" d="M350 58 L350 95" marker-end="url(#ah)"/>
-          <path class="edge" d="M350 146 L350 183" marker-end="url(#ah)"/>
-          <path class="edge lookup" d="M350 234 L350 297 L211 297" marker-end="url(#ah)"/>
-          <text class="sub" x="360" y="272">lookup</text>
+    <noscript>
+      <p>This site needs JavaScript to show its content. You can reach Dhruv Gupta on
+        <a href="https://www.linkedin.com/in/dhruvgupta1990">LinkedIn</a> or at dguptalearning@gmail.com.</p>
+    </noscript>
+  </div>
 
-          <!-- moving records: drawn under the nodes so they appear only between steps -->
-          <circle class="dot" r="4.5"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M105 50 L105 392"/></circle>
-          <circle class="dot" r="4.5"><animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite" path="M105 50 L105 392"/></circle>
-          <circle class="dot" r="4.5"><animateMotion dur="4.2s" begin="-2.8s" repeatCount="indefinite" path="M105 50 L105 392"/></circle>
-          <circle class="dup" r="4.5"><animateMotion dur="4.2s" begin="-0.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.45;1" path="M105 50 L105 214"/></circle>
-          <circle class="dup" r="4.5"><animateMotion dur="4.2s" begin="-3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.45;1" path="M105 50 L105 214"/></circle>
-          <circle class="refd" r="4"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M350 50 L350 214"/></circle>
-          <circle class="refd" r="4"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M350 50 L350 214"/></circle>
-          <circle class="refd" r="3.5"><animateMotion dur="4.2s" begin="-1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5;1" path="M350 230 L350 297 L214 297"/></circle>
-
-          <!-- main flow -->
-          <g class="topic">
-            <rect class="box" x="0" y="8" width="210" height="50" rx="6"/>
-            <rect class="cell" x="148" y="25" width="9" height="16" rx="1"/><rect class="cell" x="161" y="25" width="9" height="16" rx="1"/><rect class="cell" x="174" y="25" width="9" height="16" rx="1"/><rect class="cell head" x="187" y="25" width="9" height="16" rx="1"/>
-            <text class="lbl" x="14" y="30">events</text>
-            <text class="sub" x="14" y="47">driving topic</text>
-          </g>
-          <g>
-            <rect class="box" x="0" y="96" width="210" height="50" rx="6"/>
-            <text class="lbl" x="14" y="118">re-key &amp; repartition</text>
-            <text class="sub" x="14" y="135">same key → same partition</text>
-          </g>
-          <g class="store">
-            <rect class="box" x="0" y="184" width="210" height="50" rx="6"/>
-            <ellipse class="cyl" cx="186" cy="198" rx="7" ry="2.5"/>
-            <path class="cyl" d="M179 198 L179 210 A7 2.5 0 0 0 193 210 L193 198"/>
-            <text class="lbl" x="14" y="206">dedup</text>
-            <text class="sub" x="14" y="223">2h window, drops repeats</text>
-          </g>
-          <g>
-            <rect class="box" x="0" y="272" width="210" height="50" rx="6"/>
-            <text class="lbl" x="14" y="294">enrich</text>
-            <text class="sub" x="14" y="311">custom processor</text>
-          </g>
-          <g class="topic">
-            <rect class="box" x="0" y="360" width="210" height="50" rx="6"/>
-            <rect class="cell" x="148" y="377" width="9" height="16" rx="1"/><rect class="cell" x="161" y="377" width="9" height="16" rx="1"/><rect class="cell" x="174" y="377" width="9" height="16" rx="1"/><rect class="cell head" x="187" y="377" width="9" height="16" rx="1"/>
-            <text class="lbl" x="14" y="382">enriched</text>
-            <text class="sub" x="14" y="399">output topic</text>
-          </g>
-
-          <!-- reference flow -->
-          <g class="topic">
-            <rect class="box" x="260" y="8" width="180" height="50" rx="6"/>
-            <rect class="cell" x="378" y="25" width="9" height="16" rx="1"/><rect class="cell" x="391" y="25" width="9" height="16" rx="1"/><rect class="cell" x="404" y="25" width="9" height="16" rx="1"/><rect class="cell head" x="417" y="25" width="9" height="16" rx="1"/>
-            <text class="lbl" x="274" y="30">reference</text>
-            <text class="sub" x="274" y="47">topic</text>
-          </g>
-          <g>
-            <rect class="box" x="260" y="96" width="180" height="50" rx="6"/>
-            <text class="lbl" x="274" y="118">re-key</text>
-            <text class="sub" x="274" y="135">selectKey</text>
-          </g>
-          <g class="store">
-            <rect class="box" x="260" y="184" width="180" height="50" rx="6"/>
-            <ellipse class="cyl" cx="416" cy="198" rx="7" ry="2.5"/>
-            <path class="cyl" d="M409 198 L409 210 A7 2.5 0 0 0 423 210 L423 198"/>
-            <text class="lbl" x="274" y="206">GlobalKTable</text>
-            <text class="sub" x="274" y="223">full table per instance</text>
-          </g>
-        </svg>
-        <figcaption>
-          The kind of topology I build at work: events are re-keyed, deduplicated over a two-hour window, and enriched from a GlobalKTable so a record on any partition finds its reference data.
-          <span class="legend"><span><span class="key ev"></span>event</span><span><span class="key du"></span>duplicate, dropped at dedup</span></span>
-        </figcaption>
-      </figure>
-    </div>
-
-    <ul class="stats" aria-label="Highlights">
-      <li class="stat"><b>11<small>yrs</small></b><span>in distributed systems</span></li>
-      <li class="stat"><b>100+</b><span>greenfield Kafka microservices delivered</span></li>
-      <li class="stat"><b>1,000</b><span>concurrent requests (approx.) at sub-2 s p90 latency</span></li>
-      <li class="stat"><b>8M</b><span>record updates processed a month</span></li>
-      <li class="stat"><b>30%</b><span>fewer delivery errors after Scrum to Kanban</span></li>
-      <li class="stat"><b>10</b><span>engineers mentored on Kafka and system design</span></li>
-    </ul>
-
-    <section id="work" aria-labelledby="work-title">
-      <div class="sec-head">
-        <h2 id="work-title">Selected work</h2>
-        <p>Production problems I've designed for, and what changed afterwards. Details are generalised to keep employer specifics private.</p>
-      </div>
-      <div class="work">
-        <article class="case">
-          <p class="kind">Topology</p>
-          <h3>Enrichment and deduplication in Kafka Streams</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Events arrive on any partition and need reference data, and the same message can arrive more than once.</dd></div>
-            <div><dt>What I did</dt><dd>Re-keyed the reference topic into a GlobalKTable, so every instance holds the full table and no co-partitioning is needed. Deduplicated by key over a two-hour windowed state store, with retention cleaning out old keys.</dd></div>
-            <div><dt>Result</dt><dd>Every event is enriched wherever it lands, duplicates are dropped before they reach downstream topics, and state stays bounded.</dd></div>
-          </dl>
-          <ul class="tags"><li>GlobalKTable</li><li>Windowed state store</li><li>Processor API</li></ul>
-        </article>
-
-        <article class="case">
-          <p class="kind">Incident</p>
-          <h3>Burst traffic without losing a message</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Upstream batch jobs sent bursts that left production consumers lagging behind.</dd></div>
-            <div><dt>What I did</dt><dd>Designed a custom Kafka Streams routing topology to spread load across consumers, and added Kubernetes Horizontal Pod Autoscaling so consumer groups scale with throughput.</dd></div>
-            <div><dt>Result</dt><dd>The lag cleared with no data loss, and the pattern became the platform standard for burst traffic.</dd></div>
-          </dl>
-          <ul class="tags"><li>Kafka Streams</li><li>Kubernetes HPA</li><li>Consumer groups</li></ul>
-        </article>
-
-        <article class="case">
-          <p class="kind">Service</p>
-          <h3>1,000 concurrent requests in under two seconds</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>A mission-critical Spring Boot service on Oracle and PostgreSQL had to hold its SLA under peak load.</dd></div>
-            <div><dt>What I did</dt><dd>Owned the high- and low-level design, replaced direct database reads with Redis caching, and added explicit concurrency control and thread management.</dd></div>
-            <div><dt>Result</dt><dd>Approx. 1,000 concurrent requests at sub-2-second p90 latency, alongside 8 million record updates a month. Recognised with Michelin's Bronze Medal.</dd></div>
-          </dl>
-          <ul class="tags"><li>Spring Boot</li><li>Redis</li><li>Oracle</li><li>PostgreSQL</li></ul>
-        </article>
-
-        <article class="case">
-          <p class="kind">Observability</p>
-          <h3>Catching streams that fail silently</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>A stream that stops quietly looks healthy until something downstream breaks.</dd></div>
-            <div><dt>What I did</dt><dd>Built monitoring on consumer lag as a leading indicator, error rates as a quality gate and paused-stream detection, with failed messages routed to a dead-letter queue and Splunk alerts.</dd></div>
-            <div><dt>Result</dt><dd>Failed messages are traced, investigated and replayed without data loss. A move to Grafana for metrics, logs and traces is under way.</dd></div>
-          </dl>
-          <ul class="tags"><li>Consumer lag</li><li>Dead-letter queue</li><li>Splunk</li><li>Grafana</li></ul>
-        </article>
-
-        <article class="case">
-          <p class="kind">Standards</p>
-          <h3>Kafka patterns other teams build on</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Fifteen-plus new services across finance, supply chain and customs needed to talk without one failure cascading into the next.</dd></div>
-            <div><dt>What I did</dt><dd>Chose Kafka over synchronous REST to decouple producers from consumers, and standardised event contracts, delivery semantics (exactly-once or at-least-once) and stream topologies.</dd></div>
-            <div><dt>Result</dt><dd>Multiple teams now reuse these patterns, and I act as the cross-team reference for distributed-systems design.</dd></div>
-          </dl>
-          <ul class="tags"><li>Event contracts</li><li>Exactly-once</li><li>Microservices</li></ul>
-        </article>
-
-        <article class="case">
-          <p class="kind">Process</p>
-          <h3>30% fewer delivery errors in three months</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Across five Program Increment cycles, teams were billed to projects in Sprint 1 before any work arrived, and kept switching context.</dd></div>
-            <div><dt>What I did</dt><dd>Quantified the time, resource and cost impact, and won support from the engineering manager, senior leadership and the Agile Coach to move the team from Scrum to Kanban.</dd></div>
-            <div><dt>Result</dt><dd>Delivery errors fell by about 30% within three months.</dd></div>
-          </dl>
-          <ul class="tags"><li>Kanban</li><li>PI planning</li><li>Data-led change</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="experience" aria-labelledby="exp-title">
-      <div class="sec-head">
-        <h2 id="exp-title">Experience</h2>
-        <p>Eleven years across product companies and enterprise platforms, the last three at Michelin.</p>
-      </div>
-      <ol class="log">
-        <li class="rec now">
-          <div class="when">Oct 2024 – now</div>
-          <div class="rec-body">
-            <h3>Team Leader</h3>
-            <p class="org">Michelin India · Pune</p>
-            <p class="desc">Lead the design and delivery of Kafka-based services across finance, supply chain and customs. Own the HLD/LLD of a high-concurrency Spring Boot service and mentor ten engineers.</p>
-          </div>
-        </li>
-        <li class="rec">
-          <div class="when">Jun 2023 – Sep 2024</div>
-          <div class="rec-body">
-            <h3>Technical Lead</h3>
-            <p class="org">Michelin India · Pune</p>
-            <p class="desc">Fixed a burst-traffic consumer-lag incident with a routing topology that became the platform standard. Designed contract-first REST APIs on-site with teams in France, and spoke at Michelin's internal Kafka Summit.</p>
-          </div>
-        </li>
-        <li class="rec">
-          <div class="when">Aug 2020 – May 2023</div>
-          <div class="rec-body">
-            <h3>Application Lead</h3>
-            <p class="org">Netrix Global · Pune</p>
-            <p class="desc">Built a real-time security-event ingestion pipeline in Go for Microsoft Sentinel, and an Azure communication platform with event-driven pipelines on Kafka, Apache Storm and Elasticsearch.</p>
-          </div>
-        </li>
-        <li class="rec">
-          <div class="when">Nov 2019 – Aug 2020</div>
-          <div class="rec-body">
-            <h3>Product Engineer</h3>
-            <p class="org">Odek Appcraft · Pune</p>
-            <p class="desc">Fixed production performance bottlenecks on a customer-facing e-commerce platform and introduced observability that cut incident detection and response time.</p>
-          </div>
-        </li>
-        <li class="rec">
-          <div class="when">Dec 2017 – Nov 2019</div>
-          <div class="rec-body">
-            <h3>Software Engineer</h3>
-            <p class="org">Netrix Global · Mumbai</p>
-            <p class="desc">Built a speech transcription and sentiment-analysis pipeline, an IBM Watson Assistant chatbot, and an API load-balancing utility.</p>
-          </div>
-        </li>
-        <li class="rec">
-          <div class="when">Jul 2015 – Nov 2017</div>
-          <div class="rec-body">
-            <h3>Software Engineer</h3>
-            <p class="org">mPhatek Systems · Pune</p>
-            <p class="desc">Redesigned a KPI visualisation platform with geospatial projections on Google Maps, and built a social-media sentiment and engagement analysis app.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section aria-labelledby="build-title">
-      <div class="sec-head">
-        <h2 id="build-title">What I'm building now</h2>
-        <p>Two personal projects on AI-assisted engineering, both meant to remove manual steps from how teams ship code.</p>
-      </div>
-      <div class="build">
-        <article>
-          <p class="status">In progress · 2025 – now</p>
-          <h3>LLM code review gate</h3>
-          <p>A Python tool that checks each commit against business requirements and architectural standards, designed to run as an automated quality gate in CI/CD pipelines.</p>
-        </article>
-        <article>
-          <p class="status">Built · 2025</p>
-          <h3>Java project scaffolding</h3>
-          <p>A generator built with GitHub Copilot and prompt engineering that sets up a standard Java project, with pom.xml, configuration and folder layout, from a few inputs.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills" aria-labelledby="skills-title">
-      <div class="sec-head">
-        <h2 id="skills-title">Skills</h2>
-        <p>The stack I use day to day, grouped by where it sits in a system.</p>
-      </div>
-      <div class="skills">
-        <div><h3>Streaming</h3><p>Apache Kafka, Kafka Streams (DSL and Processor API, KTable, GlobalKTable, windowed state stores), Kafka Connect, exactly-once semantics, consumer groups, partitioning, dead-letter queues, back-pressure, Apache Storm</p></div>
-        <div><h3>Languages and frameworks</h3><p>Java (concurrency, collections, JVM), Spring Boot, Spring MVC, Spring Data, Go, Python, SQL</p></div>
-        <div><h3>Architecture</h3><p>Distributed systems, microservices, event-driven architecture, system design (HLD/LLD), contract-first REST APIs (OpenAPI/Swagger)</p></div>
-        <div><h3>Data</h3><p>PostgreSQL, Oracle, MongoDB, Redis, Elasticsearch</p></div>
-        <div><h3>Cloud and operations</h3><p>Kubernetes (Horizontal Pod Autoscaling), Docker, Git, CI/CD, Microsoft Azure, Splunk, Grafana</p></div>
-        <div><h3>AI tooling</h3><p>LLM applications in Python, GitHub Copilot, prompt engineering</p></div>
-      </div>
-    </section>
-
-    <section aria-labelledby="honors-title">
-      <div class="sec-head">
-        <h2 id="honors-title">Speaking, awards and education</h2>
-      </div>
-      <div class="honors">
-        <div>
-          <h3>Speaking and awards</h3>
-          <ul class="rows">
-            <li><span>Speaker, Michelin internal Kafka Summit<span class="by">Kafka Streams and event-driven architecture</span></span><span class="d">Talk</span></li>
-            <li><span>Bronze Medal<span class="by">Michelin, for an SLA-governed, high-concurrency service</span></span><span class="d">Feb 2026</span></li>
-            <li><span>Best Employee of the Month<span class="by">Netrix Global</span></span><span class="d">Sep 2019</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Certifications and education</h3>
-          <ul class="rows">
-            <li><span>Confluent Fundamentals for Apache Kafka<span class="by">Confluent</span></span><span class="d">Apr 2024</span></li>
-            <li><span>Professional Scrum Master I (PSM I)<span class="by">Scrum.org</span></span><span class="d">Sep 2024</span></li>
-            <li><span>Master of Computer Applications<span class="by">Bharati Vidyapeeth Deemed University, Pune</span></span><span class="d">2012–2015</span></li>
-            <li><span>Bachelor of Computer Applications<span class="by">Guru Gobind Singh Indraprastha University, New Delhi</span></span><span class="d">2008–2012</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let's talk about streams.</h2>
-      <p>I'm happy to talk about stream processing, event-driven architecture or running Kafka at scale.</p>
-      <div class="actions">
-        <a class="btn" href="https://www.linkedin.com/in/dhruvgupta1990" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-        <span class="email"><span>dguptalearning@gmail.com</span><button type="button" id="copy-email-contact" data-copy="dguptalearning@gmail.com">Copy</button></span>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>© 2026 Dhruv Gupta</span>
-    <span>Pune, India</span>
-  </footer>
-</div>
-
-<script>
-document.querySelectorAll('[data-copy]').forEach(function (btn) {
-  var original = btn.textContent;
-  function flash(msg) {
-    btn.textContent = msg;
-    setTimeout(function () { btn.textContent = original; }, 1800);
-  }
-  function selectText() {
-    var el = btn.previousElementSibling;
-    var range = document.createRange();
-    range.selectNodeContents(el);
-    var sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    flash('Selected');
-  }
-  btn.addEventListener('click', function () {
-    var text = btn.getAttribute('data-copy');
-    try {
-      navigator.clipboard.writeText(text).then(function () { flash('Copied'); }, selectText);
-    } catch (e) {
-      selectText();
-    }
-  });
-});
-</script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/topology.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>
