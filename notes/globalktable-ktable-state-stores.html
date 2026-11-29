@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GlobalKTable, KTable or state store? · Dhruv Gupta</title>
+  <meta name="description" content="How I choose between a state store, a KTable and a GlobalKTable in a Kafka Streams topology, with a 2-hour windowed dedup as the example.">
+  <meta property="og:title" content="GlobalKTable, KTable or state store? Choosing storage in a Kafka Streams topology">
+  <meta property="og:description" content="Who writes each one, what every instance holds, why a KTable join can quietly miss, and why dedup uses a windowed state store.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dguptalearning.github.io/notes/globalktable-ktable-state-stores.html">
+  <meta property="og:image" content="https://dguptalearning.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="../index.html">Dhruv Gupta</a>
+      <nav aria-label="Site"><a href="../index.html#notes">← All notes</a></nav>
+    </header>
+
+    <article class="prose">
+      <p class="label">Notes · Kafka Streams</p>
+      <h1>GlobalKTable, KTable or state store? Choosing storage in a Kafka Streams topology</h1>
+      <p class="lead">Every stateful step in Kafka Streams keeps its data somewhere. Pick the wrong kind of storage and a join can quietly return nothing, or state can grow until restarts take forever.</p>
+      <p class="byline">Dhruv Gupta · Based on a topology I run in production, with names generalised</p>
+
+      <h2>The setup</h2>
+      <p>There are two input topics. The <strong>driving topic</strong> carries the events I care about. The <strong>reference topic</strong> carries the data each event needs before it's useful downstream. The topology has two jobs: attach the right reference record to every event, and drop duplicates of the same event that arrive within two hours.</p>
+      <figure class="topo"><div data-topology></div></figure>
+
+      <h2>Three kinds of storage</h2>
+      <p>A KTable and a GlobalKTable are both built on state stores, so the useful questions are who writes the data, how much of it each instance holds, and how it comes back after a crash.</p>
+      <ul>
+        <li><strong>A state store</strong> is local storage, RocksDB by default or in memory, that your own processor reads and writes. It's split by partition like the task that owns it, and Kafka Streams backs it up to a changelog topic so it can be rebuilt after a crash. My dedup store is one: the processor writes every new key into it.</li>
+        <li><strong>A KTable</strong> is a state store that Kafka Streams fills from a topic for you. It's still split by partition, and still restored from a changelog.</li>
+        <li><strong>A GlobalKTable</strong> sits on a global state store. Every instance holds all of it, only its source topic can change it, and your processors can only read from it. It has no separate changelog: after a restart it's rebuilt by reading the source topic again.</li>
+      </ul>
+
+      <div class="cmp">
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">State store</th><th scope="col">KTable</th><th scope="col">GlobalKTable</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Who writes to it</th><td>Your processor code</td><td>Kafka Streams, from a topic</td><td>Kafka Streams, from its source topic only</td></tr>
+            <tr><th scope="row">What each instance holds</td><td>Data for its own partitions</td><td>Its assigned partitions</td><td>The whole table</td></tr>
+            <tr><th scope="row">Co-partitioning needed</th><td>Yes: records must be keyed to the store's partition</td><td>Yes, for joins</td><td>No</td></tr>
+            <tr><th scope="row">Backup and restore</th><td>Changelog topic</td><td>Changelog topic, or the source topic when topology optimisation is on</td><td>Re-reads the source topic</td></tr>
+            <tr><th scope="row">Startup</th><td>Restores its partitions</td><td>Restores its partitions</td><td>Restores the whole table before processing starts</td></tr>
+            <tr><th scope="row">In my topology</th><td>Dedup over a 2-hour window</td><td>Not used here</td><td>Reference data for enrichment</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why a KTable join can miss</h2>
+      <p>A <code>KTable</code> is partitioned. Each application instance only holds the partitions of the table that were assigned to it. A stream–table join therefore looks up the reference record on the same instance, in the same partition number, as the event.</p>
+      <p>That only works if both topics are <strong>co-partitioned</strong>: the same key, the same number of partitions and the same partitioner. If an event lands on partition 1 but its reference record lives on partition 0, the lookup on that instance finds nothing.</p>
+      <p>Kafka Streams checks that the partition counts match, but it can't check that both sides are keyed the same way. That mistake doesn't throw an error. It just produces events with missing reference data.</p>
+
+      <h2>Two ways to fix it</h2>
+      <p><strong>Repartition so the topics line up.</strong> Re-key the driving stream to the reference key and let Kafka Streams write it through a repartition topic, with the same partition count as the reference topic. This works at any size, at the cost of an extra topic and an extra network hop.</p>
+      <p><strong>Use a GlobalKTable.</strong> Because every instance holds the full table, an event on any partition finds its reference record locally. The join also takes a key mapper, so the lookup key can come from the event's value instead of its record key.</p>
+      <p>For our reference data I chose the GlobalKTable. I still re-key the reference topic before loading it, so the table's key is exactly the lookup key and every lookup is a direct hit.</p>
+
+      <h2>What a GlobalKTable costs</h2>
+      <ul>
+        <li><strong>A full copy everywhere.</strong> Ten instances means ten copies of the reference data on local disk, plus memory for caching.</li>
+        <li><strong>Slower startup.</strong> An instance doesn't start processing until its global store is fully restored, so a big table means a long wait after every deploy or restart.</li>
+        <li><strong>Looser timing.</strong> Updates to a global table aren't synchronised with the stream's event time, so an event can join against a reference record that changed moments before or after it.</li>
+      </ul>
+      <p>None of these mattered for our reference data, which is small and changes rarely. For large or high-churn data, I'd repartition and use a KTable instead.</p>
+
+      <h2>Why dedup uses a state store, not a table</h2>
+      <p>Dedup has to write. Every time a new event arrives, the processor records its key. A GlobalKTable can't be written by processors, and a KTable only mirrors its topic, so dedup needs a plain state store that the processor owns.</p>
+      <p>It also has its own partitioning rule: every copy of an event must reach the same instance, or two instances will each think they're seeing it for the first time. So I re-key the driving stream by its dedup key, which repartitions it, before the dedup step.</p>
+      <p>The processor checks a windowed state store. If the key was seen in the last two hours, the event is a duplicate and gets dropped. If not, the processor stores the key with its timestamp and passes the event on to enrichment.</p>
+      <p>The store's retention is two hours, so old segments are dropped automatically and the state never grows without limit. The trade-off is deliberate: a duplicate arriving after more than two hours gets through. We sized the window to how late real duplicates arrive.</p>
+
+      <pre><code>// Simplified, with serdes and error handling left out.
+StreamsBuilder builder = new StreamsBuilder();
+
+// Reference data, re-keyed so the table key is the lookup key
+builder.stream("reference")
+       .selectKey((key, ref) -&gt; ref.id())
+       .to("reference-by-id");
+GlobalKTable&lt;String, Reference&gt; reference = builder.globalTable("reference-by-id");
+
+// Dedup store: keys are kept for 2 hours, then dropped with their segment
+builder.addStateStore(Stores.windowStoreBuilder(
+        Stores.persistentWindowStore("dedup-store",
+                Duration.ofHours(2),   // retention
+                Duration.ofHours(2),   // window size
+                false),
+        Serdes.String(), Serdes.Long()));
+
+builder.stream("events")
+       .selectKey((key, event) -&gt; event.eventId())   // all copies on one partition
+       .repartition()
+       .process(DedupProcessor::new, "dedup-store")    // drops repeats seen in the last 2h
+       .join(reference,
+             (id, event) -&gt; event.referenceId(),       // lookup key from the event
+             Event::enrichWith)
+       .to("enriched");</code></pre>
+
+      <h2>My rule of thumb</h2>
+      <div class="rule">
+        <p>If my code needs to write state, it gets a state store, re-keyed first and bounded by retention. Small, slow-changing reference data goes in a GlobalKTable. Large or fast-changing data gets repartitioned into a KTable.</p>
+      </div>
+      <p class="note">Questions or a different approach? Find me on <a href="https://www.linkedin.com/in/dhruvgupta1990" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </article>
+
+    <footer class="site-footer"><span>© 2026 Dhruv Gupta</span><a href="../index.html">Back to home</a></footer>
+  </div>
+  <script src="../assets/js/topology.js"></script>
+</body>
+</html>
